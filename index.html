@@ -68,8 +68,9 @@ textarea{padding:10px;min-height:70px;resize:none}
 .hab{width:100%;display:flex;justify-content:flex-start;align-items:center;gap:10px;margin-bottom:8px;text-align:left}.hab small{margin-left:auto;color:var(--m)}.hab.on{background:var(--acc);color:#fff}.hab.on small{color:#ddd}
 .ch{width:100%;display:block}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:2px solid var(--ink);padding-bottom:var(--sb)}
-nav button{border:0;border-radius:0;min-height:58px;font-size:11px;padding:0;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.04em}
-nav button span{font-size:20px}nav button.on{background:var(--acc);color:#fff}
+nav button{border:0;border-radius:0;min-height:56px;font-family:Impact,"Haettenschweiler","Arial Narrow Bold",sans-serif;font-size:15px;padding:0 2px;display:flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.06em}
+nav button+button{border-left:1.5px solid var(--ink)}
+nav button.on{background:var(--acc);color:#fff}
 #tbar{position:fixed;left:10px;right:10px;bottom:calc(66px + var(--sb));z-index:19}
 .tb{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}
 .tb.done{background:var(--acc);color:#fff;justify-content:space-between}.tt{font-size:26px;min-width:64px}.tbbar{flex:1}.tb .sm{padding:0 10px}
@@ -110,11 +111,11 @@ nav button span{font-size:20px}nav button.on{background:var(--acc);color:#fff}
 <main id="app"></main>
 <div id="tbar"></div>
 <nav>
- <button data-t="train" onclick="go('train')"><span>🏋️</span>Entreno</button>
- <button data-t="peso" onclick="go('peso')"><span>⚖️</span>Peso</button>
- <button data-t="food" onclick="go('food')"><span>🍚</span>Comida</button>
- <button data-t="sleep" onclick="go('sleep')"><span>🌙</span>Sueño</button>
- <button data-t="prog" onclick="go('prog')"><span>📈</span>Progreso</button>
+ <button data-t="train" onclick="go('train')">Entreno</button>
+ <button data-t="peso" onclick="go('peso')">Peso</button>
+ <button data-t="food" onclick="go('food')">Comida</button>
+ <button data-t="sleep" onclick="go('sleep')">Sueño</button>
+ <button data-t="prog" onclick="go('prog')">Progreso</button>
 </nav>
 <div id="sheet"></div>
 <div id="toast"></div>
@@ -504,7 +505,7 @@ function vSet(){
  ${S.habits.map((h,i)=>`<div class="row" style="margin-bottom:8px"><input value="${esc(h.n)}" onchange="hn(${i},this.value)"><button class="sm" style="flex:none" onclick="delHab(${i})">🗑</button></div>`).join('')}
  <div class="row"><input id="nh" placeholder="Nuevo hábito"><button class="sm" style="flex:none" onclick="addHab()">+ Añadir</button></div>
  <h3 class="d">Zona peligrosa</h3><button onclick="resetAll()" style="width:100%">Borrar todos los datos</button>
- <p class="hint" style="text-align:center;margin-top:14px">GymTracker v5.1</p>`;
+ <p class="hint" style="text-align:center;margin-top:14px">GymTracker v5.2</p>`;
 }
 function vPlan(){
  return S.plan.map((p,di)=>`<div class="pd"><div class="row"><input class="d" value="${esc(p.name)}" onchange="pn(${di},this.value)"><button class="sm" style="flex:none" onclick="delDay(${di})">🗑 Día</button></div>
